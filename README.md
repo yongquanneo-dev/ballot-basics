@@ -18,7 +18,7 @@ Open `index.html` in a browser, or visit the GitHub Pages link once Pages is tur
 
 ## Versions
 
-The version of the site used in the user study is saved as the `study-version` tag. Later changes (the county finder, the accuracy section, and the ready-to-vote badge) were added after the study.
+The version of the site used in the user study is commit `f07428c` in this repository's history. Later changes (the county finder, the accuracy section, and the ready-to-vote badge) were added after the study.
 
 ## Sources
 
