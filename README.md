@@ -8,7 +8,8 @@ The site has:
 - a six-step checklist to get ready to vote, with progress saved in the browser and a shareable "ready to vote" plan
 - plain-language cards on the offices that appear on a midterm ballot
 - a summary of the three ways to vote
-- a four-question quiz and a short glossary
+- a four-question quiz with a shareable score, and a short glossary
+- a progress meter with four levels (Getting started, Almost ready, Ready, Ballot pro) that rewards learning and getting ready, never how anyone votes
 
 It is one static `index.html` file with no server and no data collection.
 
@@ -18,7 +19,7 @@ Open `index.html` in a browser, or visit the GitHub Pages link once Pages is tur
 
 ## Versions
 
-The version of the site used in the user study is commit `f07428c` in this repository's history. Later changes (the county finder, the accuracy section, and the ready-to-vote badge) were added after the study.
+The version of the site used in the user study is commit `f07428c` in this repository's history. Later changes (the county finder, the accuracy section, the ready-to-vote badge, the progress levels, and score sharing) were added after the study.
 
 ## Sources
 

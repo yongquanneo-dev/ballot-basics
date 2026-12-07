@@ -212,6 +212,35 @@ p { margin: 0; }
 .links a:hover { border-color: var(--fg); }
 .source { margin-top: 14px; font: 500 0.78rem/1.5 var(--mono); color: var(--muted); }
 
+/* Progress meter */
+.level-chip {
+  font: 500 0.78rem/1 var(--mono); color: var(--accent); text-decoration: none;
+  border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; white-space: nowrap;
+}
+.level-chip:hover { border-color: var(--accent); }
+.brand-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.meter { margin-top: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 18px 20px; display: grid; gap: 12px; }
+.meter-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; }
+.meter-level { font: 800 1.35rem/1.15 var(--display); }
+.meter-pts { font: 500 0.85rem/1.4 var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.meter .bar { margin-top: 0; height: 10px; }
+.meter.up .meter-level { animation: pop 600ms ease; }
+@keyframes pop { 0% { transform: scale(1); } 40% { transform: scale(1.08); color: var(--accent); } 100% { transform: scale(1); } }
+.ladder { display: flex; flex-wrap: wrap; gap: 6px; font: 500 0.75rem/1.4 var(--mono); color: var(--muted); }
+.ladder span { padding: 3px 8px; border-radius: 999px; border: 1px solid var(--line); }
+.ladder span.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.goals { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.goals a { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; color: var(--fg); text-decoration: none; min-height: 44px; }
+.goals a:hover { border-color: var(--fg); }
+.goals .tick { flex: none; width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; }
+.goals .done .tick { background: var(--ok); border-color: var(--ok); color: var(--card); }
+.goals .pts { margin-left: auto; font: 500 0.75rem var(--mono); color: var(--muted); white-space: nowrap; }
+.meter-next { color: var(--muted); font-size: 0.95rem; }
+.share-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 4px; }
+.share-note { font-size: 0.9rem; color: var(--fg); }
+.share-text { width: 100%; min-height: 70px; margin-top: 10px; font: 0.9rem var(--body); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
+.ghost.small { margin-top: 0; }
+
 /* Ready badge */
 .ready { margin-top: 16px; padding: 16px 18px; border-radius: 6px; background: var(--tint); display: grid; gap: 10px; }
 .ready strong { font: 800 1.2rem/1.2 var(--display); }
@@ -230,6 +259,7 @@ footer ul { padding: 0; margin: 10px 0 0; list-style: none; display: grid; gap: 
 footer p + p { margin-top: 12px; }
 
 @media (prefers-reduced-motion: reduce) {
+  .meter.up .meter-level { animation: none; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 </style>
@@ -238,7 +268,10 @@ footer p + p { margin-top: 12px; }
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top">Ballot Basics</a>
+    <div class="brand-row">
+      <a class="brand" href="#top">Ballot Basics</a>
+      <a class="level-chip" href="#progress" id="level-chip">Getting started · 0/10</a>
+    </div>
     <nav class="nav" aria-label="Sections">
       <a href="#county">My county</a>
       <a href="#plan">Plan</a>
@@ -260,6 +293,24 @@ footer p + p { margin-top: 12px; }
     <div class="status">
       <strong>The November 3, 2026 election is over.</strong>
       <span>Results become official after counties finish their canvass and the state certifies them. Use this guide to get ready for the next election, starting with <a href="#county">your county</a>.</span>
+    </div>
+
+    <div class="meter" id="progress" aria-live="polite">
+      <div class="meter-head">
+        <span class="meter-level" id="meter-level">Getting started</span>
+        <span class="meter-pts" id="meter-pts">0 of 10 points</span>
+      </div>
+      <div class="bar" aria-hidden="true"><span id="meter-bar"></span></div>
+      <div class="ladder" aria-label="Levels">
+        <span data-lv="0">Getting started</span><span data-lv="1">Almost ready</span><span data-lv="2">Ready</span><span data-lv="3">Ballot pro</span>
+      </div>
+      <ul class="goals">
+        <li id="g-county"><a href="#county"><span class="tick" aria-hidden="true"></span><span>Pick your county</span><span class="pts">2 pts</span></a></li>
+        <li id="g-plan"><a href="#plan"><span class="tick" aria-hidden="true"></span><span id="g-plan-label">Finish the checklist</span><span class="pts">6 pts</span></a></li>
+        <li id="g-quiz"><a href="#quiz"><span class="tick" aria-hidden="true"></span><span>Take the quiz</span><span class="pts">1 pt</span></a></li>
+        <li id="g-perfect"><a href="#quiz"><span class="tick" aria-hidden="true"></span><span>Get a perfect quiz score</span><span class="pts">1 pt</span></a></li>
+      </ul>
+      <p class="meter-next" id="meter-next">Next: pick your county.</p>
     </div>
   </section>
 
@@ -747,7 +798,78 @@ footer p + p { margin-top: 12px; }
   sel.addEventListener("change", function () {
     try { localStorage.setItem(CKEY, sel.value); } catch (e) {}
     showCounty();
+    updateProgress();
   });
+
+  // Progress meter and levels.
+  var QKEY = "ballot-basics-quiz-best";
+  var bestQuiz = -1;
+  try { var bq = localStorage.getItem(QKEY); if (bq !== null) bestQuiz = Number(bq); } catch (e) {}
+  var LEVELS = [
+    { min: 0, name: "Getting started" },
+    { min: 4, name: "Almost ready" },
+    { min: 8, name: "Ready" },
+    { min: 10, name: "Ballot pro" }
+  ];
+  var lastLevel = null;
+  function setGoal(id, done) {
+    var li = document.getElementById(id);
+    li.classList.toggle("done", done);
+    li.querySelector(".tick").textContent = done ? "\u2713" : "";
+  }
+  function updateProgress() {
+    if (!boxes || !questions) return;
+    var steps = 0;
+    boxes.forEach(function (b) { if (b.checked) steps++; });
+    var hasCounty = sel.value !== "";
+    var took = bestQuiz >= 0;
+    var perfect = bestQuiz >= questions.length;
+    var pts = (hasCounty ? 2 : 0) + steps + (took ? 1 : 0) + (perfect ? 1 : 0);
+    var lv = 0;
+    LEVELS.forEach(function (L, i) { if (pts >= L.min) lv = i; });
+    document.getElementById("meter-level").textContent = LEVELS[lv].name;
+    document.getElementById("meter-pts").textContent = pts + " of 10 points";
+    document.getElementById("meter-bar").style.width = (pts * 10) + "%";
+    document.getElementById("level-chip").textContent = LEVELS[lv].name + " \u00b7 " + pts + "/10";
+    Array.prototype.forEach.call(document.querySelectorAll(".ladder span"), function (s) {
+      s.classList.toggle("on", Number(s.getAttribute("data-lv")) <= lv);
+    });
+    setGoal("g-county", hasCounty);
+    setGoal("g-plan", steps === boxes.length);
+    document.getElementById("g-plan-label").textContent = "Finish the checklist (" + steps + "/" + boxes.length + ")";
+    setGoal("g-quiz", took);
+    setGoal("g-perfect", perfect);
+    var next = !hasCounty ? "Next: pick your county."
+      : steps < boxes.length ? "Next: finish the six-step checklist."
+      : !took ? "Next: take the quiz."
+      : !perfect ? "Next: retake the quiz for a perfect score."
+      : "You reached the top level. Share the guide with a friend.";
+    document.getElementById("meter-next").textContent = next;
+    var meter = document.getElementById("progress");
+    if (lastLevel !== null && lv > lastLevel) {
+      meter.classList.remove("up");
+      void meter.offsetWidth;
+      meter.classList.add("up");
+      document.getElementById("meter-next").textContent = "Level up: " + LEVELS[lv].name + ". " + next;
+    }
+    lastLevel = lv;
+  }
+
+  // Shared copy helper with a select-the-text fallback.
+  function copyText(text, note, ta, okMsg) {
+    function fallback() {
+      ta.value = text;
+      ta.hidden = false;
+      ta.focus();
+      ta.select();
+      note.textContent = "Select the text below and copy it.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { note.textContent = okMsg; }, fallback);
+    } else {
+      fallback();
+    }
+  }
 
   // Checklist with per-device progress.
   var KEY = "ballot-basics-plan";
@@ -772,6 +894,7 @@ footer p + p { margin-top: 12px; }
     document.getElementById("progress-text").textContent = done + " of " + total + " done";
     document.getElementById("progress-bar").style.width = (done / total * 100) + "%";
     document.getElementById("ready").hidden = done !== total;
+    updateProgress();
   }
 
   boxes.forEach(function (b) {
@@ -782,22 +905,8 @@ footer p + p { margin-top: 12px; }
 
   var PLAN_MSG = "I'm ready to vote: I checked my registration and made a plan. Get ready in 10 minutes: https://yongquanneo-dev.github.io/ballot-basics/";
   document.getElementById("copy-plan").addEventListener("click", function () {
-    var note = document.getElementById("copied");
-    var ta = document.getElementById("plan-text");
-    function fallback() {
-      ta.value = PLAN_MSG;
-      ta.hidden = false;
-      ta.focus();
-      ta.select();
-      note.textContent = "Select the text below and copy it.";
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(PLAN_MSG).then(function () {
-        note.textContent = "Copied. Paste it into a message to a friend.";
-      }, fallback);
-    } else {
-      fallback();
-    }
+    copyText(PLAN_MSG, document.getElementById("copied"), document.getElementById("plan-text"),
+      "Copied. Paste it into a message to a friend.");
   });
 
   document.getElementById("reset").addEventListener("click", function () {
@@ -927,12 +1036,45 @@ footer p + p { margin-top: 12px; }
       idx = 0; score = 0; showQuestion();
     });
 
+    if (score > bestQuiz) {
+      bestQuiz = score;
+      try { localStorage.setItem(QKEY, String(bestQuiz)); } catch (e) {}
+    }
+    updateProgress();
+
+    var shareMsg = score === questions.length
+      ? "I got a perfect " + score + "/" + questions.length + " on the Ballot Basics voter quiz. Can you match it? https://yongquanneo-dev.github.io/ballot-basics/#quiz"
+      : "I got " + score + "/" + questions.length + " on the Ballot Basics voter quiz. Can you beat me? https://yongquanneo-dev.github.io/ballot-basics/#quiz";
+    var row = document.createElement("div");
+    row.className = "share-row";
+    var share = document.createElement("button");
+    share.type = "button";
+    share.className = "next";
+    share.textContent = "Copy my score";
+    var note = document.createElement("span");
+    note.className = "share-note";
+    note.setAttribute("aria-live", "polite");
+    var ta = document.createElement("textarea");
+    ta.className = "share-text";
+    ta.readOnly = true;
+    ta.hidden = true;
+    ta.setAttribute("aria-label", "Your score to copy");
+    share.addEventListener("click", function () {
+      copyText(shareMsg, note, ta, "Copied. Challenge a friend.");
+    });
+    again.className = "ghost small";
+    row.appendChild(share);
+    row.appendChild(again);
+    row.appendChild(note);
+
     box.appendChild(s);
     box.appendChild(msg);
-    box.appendChild(again);
+    box.appendChild(row);
+    box.appendChild(ta);
   }
 
   showQuestion();
+  updateProgress();
 })();
 </script>
 
