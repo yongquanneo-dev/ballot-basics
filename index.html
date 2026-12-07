@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
 <style>
 /* Layout: one column that reads like a short field guide.
-   Sticky header, a hero with a live countdown, then four numbered-by-meaning sections.
+   Sticky header, a hero with the election status, a county finder, then the guide sections.
    Palette: warm paper and ink, with a cobalt accent and a blush tint for highlights. */
 :root {
   --bg: #F5F3EC;
@@ -99,6 +99,12 @@ p { margin: 0; }
 
 /* Hero */
 .hero { padding-top: 56px; }
+.status {
+  margin-top: 28px; background: var(--tint); border-radius: 6px; padding: 16px 20px;
+  display: grid; gap: 6px;
+}
+.status strong { font: 800 1.15rem/1.25 var(--display); }
+.status a { font-weight: 600; }
 .countdown {
   margin-top: 32px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px;
   background: var(--tint); border-radius: 6px; padding: 18px 20px; width: 100%;
@@ -182,6 +188,42 @@ p { margin: 0; }
 .terms details[open] summary::after { content: "–"; }
 .terms details p { padding: 0 0 16px; color: var(--muted); max-width: 60ch; }
 
+/* County finder */
+.finder { margin-top: 26px; background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 20px; display: grid; gap: 14px; }
+.finder label { font-weight: 600; }
+.finder select {
+  width: 100%; min-height: 48px; padding: 10px 12px; font: 500 1rem var(--body);
+  color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px;
+}
+.county-result { display: grid; gap: 8px; }
+.county-result .go {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+  background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 12px 20px;
+  font-weight: 600; text-decoration: none; width: fit-content; max-width: 100%;
+}
+.county-result p { color: var(--muted); font-size: 0.95rem; }
+.links { display: grid; gap: 10px; margin-top: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+.links a {
+  display: block; padding: 14px 16px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--card); color: var(--fg); text-decoration: none; min-width: 0;
+}
+.links a strong { display: block; color: var(--accent); }
+.links a span { color: var(--muted); font-size: 0.9rem; }
+.links a:hover { border-color: var(--fg); }
+.source { margin-top: 14px; font: 500 0.78rem/1.5 var(--mono); color: var(--muted); }
+
+/* Ready badge */
+.ready { margin-top: 16px; padding: 16px 18px; border-radius: 6px; background: var(--tint); display: grid; gap: 10px; }
+.ready strong { font: 800 1.2rem/1.2 var(--display); }
+.ready .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.ready .copied { color: var(--fg); font-size: 0.9rem; }
+.ready textarea { width: 100%; min-height: 70px; font: 0.9rem var(--body); color: var(--fg); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 8px; }
+
+/* Accuracy */
+.promises { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+.promises li { border-top: 3px solid var(--fg); padding-top: 12px; min-width: 0; }
+.promises li p { color: var(--muted); font-size: 0.95rem; margin-top: 6px; }
+
 /* Footer */
 footer { border-top: 1px solid var(--line); padding-block: 36px 48px; color: var(--muted); font-size: 0.9rem; }
 footer ul { padding: 0; margin: 10px 0 0; list-style: none; display: grid; gap: 6px; }
@@ -198,11 +240,13 @@ footer p + p { margin-top: 12px; }
   <div class="wrap">
     <a class="brand" href="#top">Ballot Basics</a>
     <nav class="nav" aria-label="Sections">
+      <a href="#county">My county</a>
       <a href="#plan">Plan</a>
       <a href="#ballot">Ballot</a>
       <a href="#ways">Ways to vote</a>
       <a href="#quiz">Quiz</a>
       <a href="#terms">Terms</a>
+      <a href="#accuracy">Accuracy</a>
     </nav>
   </div>
 </header>
@@ -210,14 +254,37 @@ footer p + p { margin-top: 12px; }
 <main class="wrap" id="top">
 
   <section class="hero">
-    <p class="eyebrow">Midterm election · Tuesday, November 3, 2026</p>
+    <p class="eyebrow">California voter guide · Updated December 2026</p>
     <h1>Your vote, without the homework.</h1>
     <p class="lede">A six-step plan to get ready, a plain-English guide to what's on your ballot, and a quick quiz. It takes about ten minutes.</p>
-    <div class="countdown" role="status">
-      <span class="num" id="days">–</span>
-      <span class="label">days until Election Day</span>
+    <div class="status">
+      <strong>The November 3, 2026 election is over.</strong>
+      <span>Results become official after counties finish their canvass and the state certifies them. Use this guide to get ready for the next election, starting with <a href="#county">your county</a>.</span>
     </div>
-    <p class="date">Polls open in the morning in every state. Hours vary, so check yours.</p>
+  </section>
+
+  <section id="county">
+    <p class="eyebrow">Find your county</p>
+    <h2>Your county runs your elections</h2>
+    <p class="sub">Each of California's 58 counties posts its own sample ballots, vote centers, drop boxes, and results. Pick yours to go straight to its official elections office.</p>
+
+    <div class="finder">
+      <label for="county-select">Which county are you registered in?</label>
+      <select id="county-select">
+        <option value="">Choose a county</option>
+      </select>
+      <div class="county-result" id="county-result" hidden>
+        <a class="go" id="county-link" href="#" target="_blank" rel="noopener">Go to the elections office</a>
+        <p>Look there for your sample ballot, drop box and vote center locations, and results.</p>
+      </div>
+    </div>
+
+    <div class="links">
+      <a href="http://registertovote.ca.gov/" target="_blank" rel="noopener"><strong>Register or update</strong><span>registertovote.ca.gov, the state's official site</span></a>
+      <a href="https://www.sos.ca.gov/elections/voting-resources/voting-california/where-and-how-vote" target="_blank" rel="noopener"><strong>Where and how to vote</strong><span>California Secretary of State</span></a>
+      <a href="https://vote.gov" target="_blank" rel="noopener"><strong>Registered in another state?</strong><span>vote.gov links to every state's official site</span></a>
+    </div>
+    <p class="source">Source: California Secretary of State, County Elections Offices list. Last checked December 6, 2026.</p>
   </section>
 
   <section id="plan">
@@ -235,7 +302,7 @@ footer p + p { margin-top: 12px; }
         <label>
           <input type="checkbox" id="s-reg">
           <span class="t">Confirm you're registered</span>
-          <span class="d">Look yourself up on your state's voter lookup. Many states let you register or check online. Find the official site at <a href="https://vote.gov" target="_blank" rel="noopener">vote.gov</a>.</span>
+          <span class="d">Look yourself up on your state's voter lookup. Many states let you register or check online. In California, use <a href="http://registertovote.ca.gov/" target="_blank" rel="noopener">registertovote.ca.gov</a>. For other states, start at <a href="https://vote.gov" target="_blank" rel="noopener">vote.gov</a>.</span>
         </label>
       </li>
       <li class="step" data-step="addr">
@@ -275,6 +342,15 @@ footer p + p { margin-top: 12px; }
       </li>
     </ol>
     <button class="ghost" id="reset" type="button">Start over</button>
+    <div class="ready" id="ready" hidden>
+      <strong>You're ready to vote.</strong>
+      <span>All six steps are done. Share your plan so a friend gets ready too.</span>
+      <div class="row">
+        <button class="next" id="copy-plan" type="button">Copy my plan</button>
+        <span class="copied" id="copied" aria-live="polite"></span>
+      </div>
+      <textarea id="plan-text" readonly hidden aria-label="Your plan to copy"></textarea>
+    </div>
   </section>
 
   <section id="ballot">
@@ -383,14 +459,29 @@ footer p + p { margin-top: 12px; }
     </div>
   </section>
 
+  <section id="accuracy">
+    <p class="eyebrow">How we keep this accurate</p>
+    <h2>Check everything we say</h2>
+    <p class="sub">You shouldn't have to take our word for anything about voting. Here is how this guide works.</p>
+    <ul class="promises">
+      <li><h3>Official sources only</h3><p>Every rule and link comes from the California Secretary of State, county elections offices, or vote.gov. We link to them instead of copying details that can change.</p></li>
+      <li><h3>Dated</h3><p>Pages show when they were last checked. If a date looks old, confirm with your county.</p></li>
+      <li><h3>Nonpartisan</h3><p>We never recommend candidates, parties, or positions on ballot measures.</p></li>
+      <li><h3>No tracking</h3><p>No accounts, ads, or data collection. Your checklist and county stay on your device.</p></li>
+      <li><h3>Open to inspection</h3><p>All the code is public. If you spot a mistake, <a href="https://github.com/yongquanneo-dev/ballot-basics/issues" target="_blank" rel="noopener">report it on GitHub</a>.</p></li>
+    </ul>
+  </section>
+
 </main>
 
 <footer>
   <div class="wrap">
-    <p>This guide is nonpartisan. It does not recommend candidates or parties. Rules vary by state and county, so confirm dates and requirements with your official election office before you act.</p>
+    <p>This guide is nonpartisan. It does not recommend candidates or parties. Rules vary by state and county, so confirm dates and requirements with your official election office before you act. Last checked December 6, 2026.</p>
     <p><strong>Official sources</strong></p>
     <ul>
       <li><a href="https://vote.gov" target="_blank" rel="noopener">vote.gov · registration, ID, and voter lookup by state</a></li>
+      <li><a href="https://www.sos.ca.gov/elections/voting-resources/county-elections-offices" target="_blank" rel="noopener">California Secretary of State · county elections offices</a></li>
+      <li><a href="http://registertovote.ca.gov/" target="_blank" rel="noopener">registertovote.ca.gov · California registration</a></li>
       <li><a href="https://www.eac.gov" target="_blank" rel="noopener">U.S. Election Assistance Commission</a></li>
     </ul>
   </div>
@@ -398,13 +489,265 @@ footer p + p { margin-top: 12px; }
 
 <script>
 (function () {
-  // Countdown to Election Day, midnight Pacific on Nov 3, 2026.
-  var target = new Date("2026-11-03T00:00:00-08:00");
-  var days = Math.max(0, Math.ceil((target - new Date()) / 86400000));
-  document.getElementById("days").textContent = String(days);
-  if (days === 0) {
-    document.querySelector(".countdown .label").textContent = "days left. Election Day was November 3, 2026.";
+  // County finder. Links from the California Secretary of State's county elections offices list.
+  var COUNTIES = [
+[
+"Alameda",
+"https://acvote.alamedacountyca.gov/index"
+],
+[
+"Alpine",
+"http://www.alpinecountyca.gov/index.aspx?NID=388"
+],
+[
+"Amador",
+"https://www.amadorcounty.gov/government/elections"
+],
+[
+"Butte",
+"https://buttevotes.net/35/Elections"
+],
+[
+"Calaveras",
+"http://elections.calaverasgov.us/"
+],
+[
+"Colusa",
+"http://www.countyofcolusa.org/index.aspx?NID=197"
+],
+[
+"Contra Costa",
+"https://www.contracostavote.gov/elections/"
+],
+[
+"Del Norte",
+"https://www.co.del-norte.ca.us/departments/Elections"
+],
+[
+"El Dorado",
+"https://www.eldoradocounty.ca.gov/County-Government/Elections"
+],
+[
+"Fresno",
+"https://www.fresnocountyca.gov/Departments/County-ClerkRegistrar-of-Voters/Elections"
+],
+[
+"Glenn",
+"https://www.countyofglenn.net/dept/elections/welcome"
+],
+[
+"Humboldt",
+"https://humboldtgov.org/890/Elections-Voter-Registration"
+],
+[
+"Imperial",
+"https://elections.imperialcounty.org/"
+],
+[
+"Inyo",
+"https://elections.inyocounty.us/"
+],
+[
+"Kern",
+"https://www.kernvote.com/"
+],
+[
+"Kings",
+"https://www.countyofkings.com/departments/administration/elections"
+],
+[
+"Lake",
+"https://www.lakecountyca.gov/818/Registrar-of-Voters"
+],
+[
+"Lassen",
+"http://www.lassencounty.org/dept/county-clerk-recorder/elections/"
+],
+[
+"Los Angeles",
+"https://www.lavote.gov/home/voting-elections"
+],
+[
+"Madera",
+"https://votemadera.com/"
+],
+[
+"Marin",
+"https://www.marincounty.gov/departments/elections"
+],
+[
+"Mariposa",
+"http://www.mariposacounty.org/87/Elections"
+],
+[
+"Mendocino",
+"https://www.mendocinocounty.gov/government/assessor-county-clerk-recorder-elections/elections"
+],
+[
+"Merced",
+"https://www.countyofmerced.com/3878/Elections"
+],
+[
+"Modoc",
+"https://www.countyofmodoc.gov/554/Elections"
+],
+[
+"Mono",
+"https://monocounty.ca.gov/elections"
+],
+[
+"Monterey",
+"https://www.countyofmonterey.gov/government/departments-a-h/elections/home"
+],
+[
+"Napa",
+"https://www.napacounty.gov/396/Elections"
+],
+[
+"Nevada",
+"https://www.nevadacountyca.gov/3446/Elections"
+],
+[
+"Orange",
+"https://ocvote.gov/"
+],
+[
+"Placer",
+"http://www.placercountyelections.gov"
+],
+[
+"Plumas",
+"https://www.plumascounty.us/142/Elections-Division-Home"
+],
+[
+"Riverside",
+"https://www.voteinfo.net/"
+],
+[
+"Sacramento",
+"https://elections.saccounty.gov/Pages/default.aspx"
+],
+[
+"San Benito",
+"https://www.sanbenitocounty-ca-cre.gov/elections"
+],
+[
+"San Bernardino",
+"https://elections.sbcounty.gov/"
+],
+[
+"San Diego",
+"https://www.sdvote.com/"
+],
+[
+"San Francisco",
+"https://sf.gov/departments/department-elections"
+],
+[
+"San Joaquin",
+"https://www.sjgov.org/department/rov/"
+],
+[
+"San Luis Obispo",
+"https://www.slocounty.ca.gov/Departments/Clerk-Recorder.aspx"
+],
+[
+"San Mateo",
+"https://smcacre.gov/elections"
+],
+[
+"Santa Barbara",
+"https://www.countyofsb.org/164/Elections"
+],
+[
+"Santa Clara",
+"https://vote.santaclaracounty.gov/home"
+],
+[
+"Santa Cruz",
+"https://votescount.santacruzcountyca.gov/"
+],
+[
+"Shasta",
+"https://elections.shastacounty.gov/"
+],
+[
+"Sierra",
+"https://www.sierracounty.ca.gov/214/Elections"
+],
+[
+"Siskiyou",
+"https://www.siskiyoucounty.gov/elections"
+],
+[
+"Solano",
+"https://www.solanocounty.gov/government/registrar-voters"
+],
+[
+"Sonoma",
+"https://sonomacounty.ca.gov/administrative-support-and-fiscal-services/clerk-recorder-assessor-registrar-of-voters/registrar-of-voters"
+],
+[
+"Stanislaus",
+"http://stanvote.gov/"
+],
+[
+"Sutter",
+"https://www.sutter.gov/government/county-departments/clerk-recorder/elections"
+],
+[
+"Tehama",
+"https://www.tehama.gov/government/departments/elections/"
+],
+[
+"Trinity",
+"https://www.trinitycounty.org/214/Elections"
+],
+[
+"Tulare",
+"https://tularecounty.ca.gov/elections"
+],
+[
+"Tuolumne",
+"https://www.tuolumnecounty.ca.gov/194/Election-Information"
+],
+[
+"Ventura",
+"https://clerkrecorder.venturacounty.gov/elections/elections/"
+],
+[
+"Yolo",
+"https://www.yoloelections.org/"
+],
+[
+"Yuba",
+"https://www.yuba.gov/departments/elections/current_election.php"
+]
+];
+  var sel = document.getElementById("county-select");
+  var result = document.getElementById("county-result");
+  var link = document.getElementById("county-link");
+  var CKEY = "ballot-basics-county";
+  COUNTIES.forEach(function (c, i) {
+    var o = document.createElement("option");
+    o.value = String(i);
+    o.textContent = c[0];
+    sel.appendChild(o);
+  });
+  function showCounty() {
+    var i = sel.value;
+    if (i === "") { result.hidden = true; return; }
+    var c = COUNTIES[Number(i)];
+    link.href = c[1];
+    link.textContent = "Go to " + c[0] + " County elections";
+    result.hidden = false;
   }
+  try { var sc = localStorage.getItem(CKEY); if (sc !== null && COUNTIES[Number(sc)]) sel.value = sc; } catch (e) {}
+  showCounty();
+  sel.addEventListener("change", function () {
+    try { localStorage.setItem(CKEY, sel.value); } catch (e) {}
+    showCounty();
+  });
 
   // Checklist with per-device progress.
   var KEY = "ballot-basics-plan";
@@ -428,6 +771,7 @@ footer p + p { margin-top: 12px; }
     });
     document.getElementById("progress-text").textContent = done + " of " + total + " done";
     document.getElementById("progress-bar").style.width = (done / total * 100) + "%";
+    document.getElementById("ready").hidden = done !== total;
   }
 
   boxes.forEach(function (b) {
@@ -435,6 +779,26 @@ footer p + p { margin-top: 12px; }
     b.addEventListener("change", function () { save(); render(); });
   });
   render();
+
+  var PLAN_MSG = "I'm ready to vote: I checked my registration and made a plan. Get ready in 10 minutes: https://yongquanneo-dev.github.io/ballot-basics/";
+  document.getElementById("copy-plan").addEventListener("click", function () {
+    var note = document.getElementById("copied");
+    var ta = document.getElementById("plan-text");
+    function fallback() {
+      ta.value = PLAN_MSG;
+      ta.hidden = false;
+      ta.focus();
+      ta.select();
+      note.textContent = "Select the text below and copy it.";
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(PLAN_MSG).then(function () {
+        note.textContent = "Copied. Paste it into a message to a friend.";
+      }, fallback);
+    } else {
+      fallback();
+    }
+  });
 
   document.getElementById("reset").addEventListener("click", function () {
     boxes.forEach(function (b) { b.checked = false; });

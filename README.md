@@ -4,7 +4,8 @@ A nonpartisan, mobile-friendly voter guide built for younger voters, made for an
 
 The site has:
 
-- a six-step checklist to get ready to vote, with progress saved in the browser
+- a California county finder that links to each of the 58 official county elections offices
+- a six-step checklist to get ready to vote, with progress saved in the browser and a shareable "ready to vote" plan
 - plain-language cards on the offices that appear on a midterm ballot
 - a summary of the three ways to vote
 - a four-question quiz and a short glossary
@@ -15,12 +16,20 @@ It is one static `index.html` file with no server and no data collection.
 
 Open `index.html` in a browser, or visit the GitHub Pages link once Pages is turned on for this repository.
 
+## Versions
+
+The version of the site used in the user study is saved as the `study-version` tag. Later changes (the county finder, the accuracy section, and the ready-to-vote badge) were added after the study.
+
 ## Sources
 
 Rules differ by state, so the site points readers to official sources:
 
 - [vote.gov](https://vote.gov)
+- [California Secretary of State, county elections offices](https://www.sos.ca.gov/elections/voting-resources/county-elections-offices)
+- [registertovote.ca.gov](http://registertovote.ca.gov/)
 - [U.S. Election Assistance Commission](https://www.eac.gov)
+
+Last checked December 6, 2026. To report a mistake, open an issue on this repository.
 
 ## AI-use disclosure
 
